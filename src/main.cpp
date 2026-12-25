@@ -15,6 +15,7 @@
 #include <M5Unified.h>
 #include <puara/gestures.h>
 #include <puara/utils.h>
+#include <imu_orientation.h> // IMU_Sensor_Fusion
 
 Puara puara;
 puara_gestures::Jab3D jab;
