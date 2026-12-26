@@ -52,6 +52,16 @@ Sent when a value changes:
 
 The floats are 32-bit numbers (OSC type `f`), and the integers are 32-bit numbers (OSC type `i`).
 
+## Testing
+
+`AMIwrist_tester.score` shows every OSC message of the AMIwrist in [ossia score](https://ossia.io) (version 3.9.1 or newer).
+
+1. In the configuration of the AMIwrist, set `oscIP1` to the address of your computer and `oscPORT1` to 8000.
+2. Open `AMIwrist_tester.score` and press play. The graphs show the last 10 seconds, and the boxes show the last values (newest first).
+3. For a module with another name or id, rename `AMIWrist_002` in the device explorer of score.
+
+"Time between messages" shows gaps in the Wi-Fi connection. It stays near 80 ms when every message arrives.
+
 ### More Info on the related [GuitarAMI](https://github.com/Puara/GuitarAMI) and [Puara](https://github.com/Puara) research
 
 [https://www.edumeneses.com](https://www.edumeneses.com)
