@@ -140,6 +140,12 @@ void readSettings() {
     shake.threshold(puara.getVarNumber("shakeThreshold"));
 }
 
+// Adds a message with three values. They are sent as 32-bit floats, because some
+// OSC programs do not read doubles.
+void addMessage(const std::string& address, float x, float y, float z) {
+    oscBundle.add(address.c_str()).add(x).add(y).add(z);
+}
+
 void sendBundle(const OSCDestination& destination) {
     if (destination.ready()) {
         Udp.beginPacket(destination.ip.c_str(), destination.port);
@@ -254,40 +260,34 @@ void loop() {
         double x_angle, y_angle, yaw;
         orientation.getEulerRadians(x_angle, y_angle, yaw);
 
-        oscBundle.add(OSCnamespace.accl.c_str())
-            .add(data.accel.x)
-            .add(data.accel.y)
-            .add(data.accel.z);
-        oscBundle.add(OSCnamespace.gyro.c_str())
-            .add(data.gyro.x)
-            .add(data.gyro.y)
-            .add(data.gyro.z);
+        addMessage(OSCnamespace.accl, data.accel.x, data.accel.y, data.accel.z);
+        addMessage(OSCnamespace.gyro, data.gyro.x, data.gyro.y, data.gyro.z);
         if (discretizer.jab.isNew(jab.x.current_value(),
                                   jab.y.current_value(),
                                   jab.z.current_value())) {
-                oscBundle.add(OSCnamespace.jab.c_str())
-                         .add(jab.x.current_value())
-                         .add(jab.y.current_value())
-                         .add(jab.z.current_value());
+            addMessage(OSCnamespace.jab,
+                       jab.x.current_value(),
+                       jab.y.current_value(),
+                       jab.z.current_value());
         }
         if (discretizer.shake.isNew(shake.x.current_value(),
                                     shake.y.current_value(),
                                     shake.z.current_value())) {
-                oscBundle.add(OSCnamespace.shake.c_str())
-                         .add(shake.x.current_value())
-                         .add(shake.y.current_value())
-                         .add(shake.z.current_value());
+            addMessage(OSCnamespace.shake,
+                       shake.x.current_value(),
+                       shake.y.current_value(),
+                       shake.z.current_value());
         }
-        
+
         // The yaw grows clockwise. The two other angles are those of /tilt and
         // /roll, with less influence from the acceleration of the hand.
-        oscBundle.add(OSCnamespace.ypr.c_str())
-            .add(-yaw)
-            .add(orientation_tilt_roll.current_tilt_value())
-            .add(orientation_tilt_roll.current_roll_value());
+        addMessage(OSCnamespace.ypr,
+                   -yaw,
+                   orientation_tilt_roll.current_tilt_value(),
+                   orientation_tilt_roll.current_roll_value());
 
-        oscBundle.add(OSCnamespace.roll.c_str()).add(tilt_roll.current_roll_value());
-        oscBundle.add(OSCnamespace.tilt.c_str()).add(tilt_roll.current_tilt_value());
+        oscBundle.add(OSCnamespace.roll.c_str()).add(float(tilt_roll.current_roll_value()));
+        oscBundle.add(OSCnamespace.tilt.c_str()).add(float(tilt_roll.current_tilt_value()));
     }
 
     if (M5.BtnA.wasChangePressed()) {

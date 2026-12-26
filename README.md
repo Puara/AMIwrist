@@ -33,16 +33,16 @@ Sent with each sensor reading:
 | --- | --- | --- |
 | `/AMIWrist_002/accl` | 3 floats: X, Y, and Z acceleration | g, from -8 to 8. At rest, an axis that points up reads 1 |
 | `/AMIWrist_002/gyro` | 3 floats: rotation speed about X, Y, and Z | degrees per second, from -2000 to 2000 |
-| `/AMIWrist_002/ypr` | 3 doubles: yaw, tilt, and roll (see [Orientation](#orientation)) | radians. Yaw and roll from -π to π, tilt from -π/2 to π/2 |
-| `/AMIWrist_002/tilt` | 1 double: 0 when the X axis is horizontal, π/2 when it points up | radians, from -π/2 to π/2 |
-| `/AMIWrist_002/roll` | 1 double: 0 when the Y axis points up, π/2 when the Z axis points up (lying flat) | radians, from -π to π |
+| `/AMIWrist_002/ypr` | 3 floats: yaw, tilt, and roll (see [Orientation](#orientation)) | radians. Yaw and roll from -π to π, tilt from -π/2 to π/2 |
+| `/AMIWrist_002/tilt` | 1 float: 0 when the X axis is horizontal, π/2 when it points up | radians, from -π/2 to π/2 |
+| `/AMIWrist_002/roll` | 1 float: 0 when the Y axis points up, π/2 when the Z axis points up (lying flat) | radians, from -π to π |
 
 Sent when a value changes:
 
 | Address | Values | Unit |
 | --- | --- | --- |
-| `/AMIWrist_002/jab` | 3 doubles: strength of the jab on X, Y, and Z. The sign is the direction, and 0 means no jab | g (difference between the highest and lowest of the last 10 readings) |
-| `/AMIWrist_002/shake` | 3 doubles: shake energy on X, Y, and Z. It grows during the movement and returns to 0 | no unit |
+| `/AMIWrist_002/jab` | 3 floats: strength of the jab on X, Y, and Z. The sign is the direction, and 0 means no jab | g (difference between the highest and lowest of the last 10 readings) |
+| `/AMIWrist_002/shake` | 3 floats: shake energy on X, Y, and Z. It grows during the movement and returns to 0 | no unit |
 | `/AMIWrist_002/button` | 1 integer: 1 when button A (on the front) is pressed, 0 when it is released | none |
 | `/AMIWrist_002/count` | 1 integer: presses so far in the current series. It returns to 0 when the series ends, about 200 ms after the last release | presses |
 | `/AMIWrist_002/tap` | 1 integer: 1 after a single press, then 0 | none |
@@ -50,7 +50,7 @@ Sent when a value changes:
 | `/AMIWrist_002/ttap` | 1 integer: 1 after a triple press, then 0 | none |
 | `/AMIWrist_002/time` | 1 integer: duration of the last press, except those longer than 5 seconds | milliseconds |
 
-The doubles are 64-bit numbers (OSC type `d`), and the floats are 32-bit numbers (OSC type `f`).
+The floats are 32-bit numbers (OSC type `f`), and the integers are 32-bit numbers (OSC type `i`).
 
 ### More Info on the related [GuitarAMI](https://github.com/Puara/GuitarAMI) and [Puara](https://github.com/Puara) research
 
