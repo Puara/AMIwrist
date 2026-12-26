@@ -11,7 +11,9 @@ The default network, OSC destinations, and thresholds are in `src/puara_defaults
 
 - `oscIP1`, `oscPORT1`, `oscIP2`, and `oscPORT2` are the two destinations of the OSC messages. The address `0.0.0.0` turns a destination off.
 - `localPORT` is the local UDP port.
-- `jabThreshold`, `shakeThreshold`, and `lcdDelay` (in milliseconds) set the gestures and the screen.
+- `jabThreshold` is the change of acceleration that starts a jab, in g (1 g is 9.81 m/s²).
+- `shakeThreshold` is the acceleration above which a movement counts as a shake, in g. Keep it above 1, because gravity alone reads 1 g.
+- `lcdDelay` is the time before the screen turns off, in milliseconds.
 
 An AMIwrist with a firmware older than puara-module 2.0.0 kept these values in a file, which this version does not read. Write down your settings before the update and enter them again on the web page. To return to the default values, erase the flash (PlatformIO "Erase Flash") and upload the firmware again.
 
@@ -23,18 +25,32 @@ At rest, the tilt and roll of `/ypr` are the values of `/tilt` and `/roll`, whic
 
 ## OSC namespaces
 
-- continuous:
-  - /AMIwrist_XXX/raw/accl [float] [float] [float] (in m/s^2)
-  - /AMIwrist_XXX/raw/gyro [float] [float] [float] (in radians per second)
-- discrete:
-  - /AMIwrist_XXX/instrument/buttonA [0 or 1]
-  - /AMIwrist_XXX/instrument/buttonB [0 or 1]
-  - /AMIwrist_XXX/battery [int] (percentage)
-  - /AMIwrist_XXX/vbattery [float] (in Volts)
-- Instrument:
-  - /AMIwrist_XXX/ypr [float] [float] [float] (yaw, tilt, and roll in radians)
-  - /AMIwrist_XXX/instrument/jabxyz [float] [float] [float]
-  - /AMIwrist_XXX/instrument/shakexyz [float] [float] [float]
+Each address starts with the name of the device, which is its `device` and `id` from the configuration (`/AMIWrist_002` by default). The AMIwrist sends one OSC bundle about 12 times per second.
+
+Sent with each sensor reading:
+
+| Address | Values | Unit |
+| --- | --- | --- |
+| `/AMIWrist_002/accl` | 3 floats: X, Y, and Z acceleration | g, from -8 to 8. At rest, an axis that points up reads 1 |
+| `/AMIWrist_002/gyro` | 3 floats: rotation speed about X, Y, and Z | degrees per second, from -2000 to 2000 |
+| `/AMIWrist_002/ypr` | 3 doubles: yaw, tilt, and roll (see [Orientation](#orientation)) | radians. Yaw and roll from -π to π, tilt from -π/2 to π/2 |
+| `/AMIWrist_002/tilt` | 1 double: 0 when the X axis is horizontal, π/2 when it points up | radians, from -π/2 to π/2 |
+| `/AMIWrist_002/roll` | 1 double: 0 when the Y axis points up, π/2 when the Z axis points up (lying flat) | radians, from -π to π |
+
+Sent when a value changes:
+
+| Address | Values | Unit |
+| --- | --- | --- |
+| `/AMIWrist_002/jab` | 3 doubles: strength of the jab on X, Y, and Z. The sign is the direction, and 0 means no jab | g (difference between the highest and lowest of the last 10 readings) |
+| `/AMIWrist_002/shake` | 3 doubles: shake energy on X, Y, and Z. It grows during the movement and returns to 0 | no unit |
+| `/AMIWrist_002/button` | 1 integer: 1 when button A (on the front) is pressed, 0 when it is released | none |
+| `/AMIWrist_002/count` | 1 integer: presses so far in the current series. It returns to 0 when the series ends, about 200 ms after the last release | presses |
+| `/AMIWrist_002/tap` | 1 integer: 1 after a single press, then 0 | none |
+| `/AMIWrist_002/dtap` | 1 integer: 1 after a double press, then 0 | none |
+| `/AMIWrist_002/ttap` | 1 integer: 1 after a triple press, then 0 | none |
+| `/AMIWrist_002/time` | 1 integer: duration of the last press, except those longer than 5 seconds | milliseconds |
+
+The doubles are 64-bit numbers (OSC type `d`), and the floats are 32-bit numbers (OSC type `f`).
 
 ### More Info on the related [GuitarAMI](https://github.com/Puara/GuitarAMI) and [Puara](https://github.com/Puara) research
 

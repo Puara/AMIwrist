@@ -329,7 +329,6 @@ void loop() {
         M5.Lcd.setCursor(0,0);
         M5.Lcd.setTextSize(1);
         M5.Lcd.printf("- Release for info\n\n"
-                      "- Hold for setup mode\n\n"
                       "- Hold Power button to\n"
                       "  turn off");
     }
