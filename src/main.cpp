@@ -11,6 +11,8 @@
 #include <Arduino.h>
 #include <puara.h>
 #include <puara_device.hpp> // have to include this to use reboot_with_delay()
+#include "puara_defaults.h"
+#include <atomic>
 #include <iostream>
 #include <M5Unified.h>
 #include <puara/gestures.h>
@@ -26,16 +28,22 @@ int m5button = 0;
 puara_gestures::Button button(&m5button);
 
 struct Discretizers {
-    struct Jab {
+    struct Axes {
         puara_gestures::utils::Discretizer<double> x;
         puara_gestures::utils::Discretizer<double> y;
         puara_gestures::utils::Discretizer<double> z;
-    } jab;
-    struct Shake {
-        puara_gestures::utils::Discretizer<double> x;
-        puara_gestures::utils::Discretizer<double> y;
-        puara_gestures::utils::Discretizer<double> z;
-    } shake;
+
+        // True when at least one axis changed. Every axis is read each time, so
+        // that each of them remembers its last value.
+        bool isNew(double newX, double newY, double newZ) {
+            bool changed = x.isNew(newX);
+            changed |= y.isNew(newY);
+            changed |= z.isNew(newZ);
+            return changed;
+        }
+    };
+    Axes jab;
+    Axes shake;
     puara_gestures::utils::Discretizer<unsigned int> count;
     puara_gestures::utils::Discretizer<unsigned int> tap;
     puara_gestures::utils::Discretizer<unsigned int> dtap;
@@ -51,6 +59,19 @@ bool lcd_on = false;
 
 WiFiUDP Udp;
 OSCBundle oscBundle;
+
+// Where the OSC messages go. An empty address or 0.0.0.0 turns a destination off.
+struct OSCDestination {
+    std::string ip;
+    uint16_t port = 0;
+
+    bool ready() const { return !ip.empty() && ip != "0.0.0.0"; }
+};
+OSCDestination destination1, destination2;
+
+// The web server saves the settings from its own task, so it only raises this
+// flag, and loop() reads the new values.
+std::atomic<bool> settingsChanged{false};
 
 struct OSCNamespace {
     OSCNamespace() {}
@@ -102,6 +123,25 @@ void printFloatArray(float* myArray, int arraySize) {
     Serial.println("]");
 }
 
+void readSettings() {
+    destination1.ip = puara.getVarText("oscIP1");
+    destination1.port = puara.getVarNumber("oscPORT1");
+    destination2.ip = puara.getVarText("oscIP2");
+    destination2.port = puara.getVarNumber("oscPORT2");
+    Udp.begin(puara.getVarNumber("localPORT"));
+
+    jab.threshold(puara.getVarNumber("jabThreshold"));
+    shake.threshold(puara.getVarNumber("shakeThreshold"));
+}
+
+void sendBundle(const OSCDestination& destination) {
+    if (destination.ready()) {
+        Udp.beginPacket(destination.ip.c_str(), destination.port);
+        oscBundle.send(Udp);
+        Udp.endPacket();
+    }
+}
+
 
 ///////////
 // SETUP //
@@ -123,10 +163,13 @@ void setup() {
     M5.Lcd.setTextSize(2);
     M5.Lcd.printf("Booting...\n\n");
 
+    // Default configuration and settings of this device (see puara_defaults.h)
+    puara.set_default_config_json(puara_default_config);
+    puara.set_default_settings_json(puara_default_settings);
     puara.start();
 
-    jab.threshold(puara.getVarNumber("jabThreshold"));
-    shake.threshold(puara.getVarNumber("shakeThreshold"));
+    readSettings();
+    puara.set_settings_changed_handler([] { settingsChanged = true; });
 
     std::cout << "\n"
     << "AMIwrist module - Puara framework\n"
@@ -134,7 +177,6 @@ void setup() {
     << "IDMIL - CIRMMT - McGill University\n"
     << "Societe des Arts Tecnologiques (SAT)\n"
     << "module ID: " << puara.dmi_name() << "\n"
-    << "Version " << puara.version() << "\n"
     << "\n"
     << "Booting System...\n\n"
     << std::endl;
@@ -142,9 +184,6 @@ void setup() {
     new (&OSCnamespace) OSCNamespace(("/" + puara.dmi_name()).c_str());
 
     M5.Lcd.printf(puara.dmi_name().c_str());
-
-    // Start the UDP instances 
-    Udp.begin(puara.LocalPORT());
 
     // Setting Deep sleep wake button
     //     esp_sleep_enable_ext0_wakeup(GPIO_NUM_15,0); // 1 = High, 0 = Low
@@ -174,6 +213,10 @@ void setup() {
 
 void loop() {
 
+    if (settingsChanged.exchange(false)) {
+        readSettings();
+    }
+
     M5.update();
     auto imu_update = M5.Imu.update();
     button.update();
@@ -185,10 +228,15 @@ void loop() {
         jab.update(data.accel.x, data.accel.y, data.accel.z);
         shake.update(data.accel.x, data.accel.y, data.accel.z);
 
-        tilt_roll.update(data.accel.z, data.accel.y, data.accel.z);
+        tilt_roll.update(data.accel.x, data.accel.y, data.accel.z);
+
+        // Time since the previous sample, in seconds (0 for the first one)
+        static uint32_t lastSampleMicros = data.usec;
+        const float period = (data.usec - lastSampleMicros) * 1.0e-6f;
+        lastSampleMicros = data.usec;
 
         imu_orientation.setAccelerometerValues(data.accel.x, data.accel.y, data.accel.z);
-        imu_orientation.setGyroscopeDegreeValues(data.gyro.x, data.gyro.y, data.gyro.z, 10.);
+        imu_orientation.setGyroscopeDegreeValues(data.gyro.x, data.gyro.y, data.gyro.z, period);
         imu_orientation.update();
 
         oscBundle.add(OSCnamespace.accl.c_str())
@@ -199,17 +247,17 @@ void loop() {
             .add(data.gyro.x)
             .add(data.gyro.y)
             .add(data.gyro.z);
-        if (discretizer.jab.x.isNew(jab.x.current_value()) ||
-            discretizer.jab.x.isNew(jab.x.current_value()) ||
-            discretizer.jab.x.isNew(jab.x.current_value())) {
+        if (discretizer.jab.isNew(jab.x.current_value(),
+                                  jab.y.current_value(),
+                                  jab.z.current_value())) {
                 oscBundle.add(OSCnamespace.jab.c_str())
                          .add(jab.x.current_value())
                          .add(jab.y.current_value())
                          .add(jab.z.current_value());
         }
-        if (discretizer.shake.x.isNew(shake.x.current_value()) ||
-            discretizer.shake.x.isNew(shake.x.current_value()) ||
-            discretizer.shake.x.isNew(shake.x.current_value())) {
+        if (discretizer.shake.isNew(shake.x.current_value(),
+                                    shake.y.current_value(),
+                                    shake.z.current_value())) {
                 oscBundle.add(OSCnamespace.shake.c_str())
                          .add(shake.x.current_value())
                          .add(shake.y.current_value())
@@ -228,10 +276,10 @@ void loop() {
     if (M5.BtnA.wasChangePressed()) {
         if (M5.BtnA.wasPressed()) {
             m5button = 1;
-            oscBundle.add(OSCnamespace.button.c_str()).add(1);
+            oscBundle.add(OSCnamespace.button.c_str()).add(int32_t{1});
         } else if (M5.BtnA.wasReleased()) {
             m5button = 0;
-            oscBundle.add(OSCnamespace.button.c_str()).add(0);
+            oscBundle.add(OSCnamespace.button.c_str()).add(int32_t{0});
         } 
     }
 
@@ -251,16 +299,8 @@ void loop() {
         oscBundle.add(OSCnamespace.time.c_str()).add(button.pressTime);
     }
 
-    if (puara.IP1_ready()) {
-        Udp.beginPacket(puara.IP1().c_str(), puara.PORT1());
-        oscBundle.send(Udp);
-        Udp.endPacket();
-    }
-    if (puara.IP2_ready()) {
-        Udp.beginPacket(puara.IP2().c_str(), puara.PORT2());
-        oscBundle.send(Udp);
-        Udp.endPacket();
-    }
+    sendBundle(destination1);
+    sendBundle(destination2);
     oscBundle.empty();
 
 

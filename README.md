@@ -5,6 +5,16 @@ It is part of the [Puara](https://github.com/Puara) framework.
 
 The AMIwrist currently uses the [M5StickC](https://shop.m5stack.com/products/stick-c). Unfortunately, the embedded battery can only last around 30 min with the current firmware. Be advised to use a power bank or other USB-C power supply for longer performances.
 
+## Configuration
+
+The default network, OSC destinations, and thresholds are in `src/puara_defaults.h`. To change them on the device, connect to its Wi-Fi network (`AMIWrist_002`, password `mappings`) and open `http://192.168.4.1`. The device keeps the saved values when you upload a new firmware.
+
+- `oscIP1`, `oscPORT1`, `oscIP2`, and `oscPORT2` are the two destinations of the OSC messages. The address `0.0.0.0` turns a destination off.
+- `localPORT` is the local UDP port.
+- `jabThreshold`, `shakeThreshold`, and `lcdDelay` (in milliseconds) set the gestures and the screen.
+
+An AMIwrist with a firmware older than puara-module 2.0.0 kept these values in a file, which this version does not read. Write down your settings before the update and enter them again on the web page. To return to the default values, erase the flash (PlatformIO "Erase Flash") and upload the firmware again.
+
 ## OSC namespaces
 
 - continuous:
