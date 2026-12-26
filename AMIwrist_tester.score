@@ -1,0 +1,5442 @@
+{
+  "Document": {
+    "ObjectName": "Scenario::ScenarioDocumentModel",
+    "id": 1,
+    "BaseScenario": {
+      "ObjectName": "Scenario::BaseScenario",
+      "id": 0,
+      "Constraint": {
+        "ObjectName": "Scenario::IntervalModel",
+        "id": 0,
+        "Metadata": {
+          "ScriptingName": "AMIwrist_tester",
+          "Comment": "",
+          "Color": "Transparent1",
+          "Label": "",
+          "Touched": true
+        },
+        "Inlet": {
+          "uuid": "a1574bb0-cbd4-4c7d-9417-0c25cfd1187b",
+          "ObjectName": "Inlet",
+          "id": 0,
+          "Hidden": false,
+          "Custom": "Audio In",
+          "Exposed": "audio in"
+        },
+        "Outlet": {
+          "uuid": "a1d97535-18ac-444a-8417-0cbc1692d897",
+          "ObjectName": "Outlet",
+          "id": 0,
+          "Hidden": false,
+          "Custom": "Audio Out",
+          "Exposed": "audio out",
+          "GainInlet": {
+            "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+            "ObjectName": "Inlet",
+            "id": 10000,
+            "Hidden": false,
+            "Custom": "Gain",
+            "Exposed": "gain",
+            "Value": {},
+            "Init": {},
+            "Domain": {
+              "Float": {
+                "Min": 0.0,
+                "Max": 1.0
+              }
+            }
+          },
+          "PanInlet": {
+            "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+            "ObjectName": "Inlet",
+            "id": 10001,
+            "Hidden": false,
+            "Custom": "Pan",
+            "Exposed": "pan",
+            "Value": {},
+            "Init": {},
+            "Domain": {}
+          },
+          "Gain": 1.0,
+          "Pan": [
+            1.0,
+            1.0
+          ],
+          "Propagate": true
+        },
+        "Processes": [
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 1,
+            "Metadata": {
+              "ScriptingName": "Help",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              -116.0
+            ],
+            "Size": [
+              624.0,
+              83.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">AMIwrist tester</span><br />1. In the configuration of the AMIwrist, set oscIP1 to the address of this computer and oscPORT1 to 8000.<br />2. Press play. The graphs show the last 10 seconds, and the boxes show the last values (newest first).<br />3. For a module with another name or id, rename AMIWrist_002 in the device explorer (on the left).<br />The blue, orange, and green lines are X, Y, and Z (yaw, tilt, and roll in ypr). </p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 2,
+            "Metadata": {
+              "ScriptingName": "accl (g) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              0.0
+            ],
+            "Size": [
+              56.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">accl (g)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 3,
+            "Metadata": {
+              "ScriptingName": "accl (g)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              28.0
+            ],
+            "Size": [
+              270.0,
+              130.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/accl",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -8.0
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 8.0
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 4,
+            "Metadata": {
+              "ScriptingName": "accl values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              172.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/accl"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 5,
+            "Metadata": {
+              "ScriptingName": "gyro (degrees per second) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              0.0
+            ],
+            "Size": [
+              174.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">gyro (degrees per second)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 6,
+            "Metadata": {
+              "ScriptingName": "gyro (degrees per second)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              28.0
+            ],
+            "Size": [
+              270.0,
+              130.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/gyro",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -2000.0
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 2000.0
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 7,
+            "Metadata": {
+              "ScriptingName": "gyro values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              172.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/gyro"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 8,
+            "Metadata": {
+              "ScriptingName": "ypr (radians) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              0.0
+            ],
+            "Size": [
+              88.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">ypr (radians)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 9,
+            "Metadata": {
+              "ScriptingName": "ypr (radians)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              28.0
+            ],
+            "Size": [
+              270.0,
+              130.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/ypr",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -3.1415998935699463
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 3.1415998935699463
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 10,
+            "Metadata": {
+              "ScriptingName": "ypr values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              172.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/ypr"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 11,
+            "Metadata": {
+              "ScriptingName": "jab (g) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              210.0
+            ],
+            "Size": [
+              50.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">jab (g)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 12,
+            "Metadata": {
+              "ScriptingName": "jab (g)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              238.0
+            ],
+            "Size": [
+              270.0,
+              160.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/jab",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -16.0
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 16.0
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 13,
+            "Metadata": {
+              "ScriptingName": "jab values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              412.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/jab"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 14,
+            "Metadata": {
+              "ScriptingName": "shake (no unit) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              210.0
+            ],
+            "Size": [
+              105.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">shake (no unit)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 15,
+            "Metadata": {
+              "ScriptingName": "shake (no unit)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              238.0
+            ],
+            "Size": [
+              270.0,
+              160.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/shake",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": 0.0
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 1.0
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 16,
+            "Metadata": {
+              "ScriptingName": "shake values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              290.0,
+              412.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/shake"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 17,
+            "Metadata": {
+              "ScriptingName": "tilt (radians) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              210.0
+            ],
+            "Size": [
+              88.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">tilt (radians)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 18,
+            "Metadata": {
+              "ScriptingName": "tilt (radians)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              238.0
+            ],
+            "Size": [
+              270.0,
+              34.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/tilt",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -1.5707999467849731
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 1.5707999467849731
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 19,
+            "Metadata": {
+              "ScriptingName": "tilt values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              286.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/tilt"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 20,
+            "Metadata": {
+              "ScriptingName": "roll (radians) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              324.0
+            ],
+            "Size": [
+              89.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">roll (radians)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 21,
+            "Metadata": {
+              "ScriptingName": "roll (radians)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              352.0
+            ],
+            "Size": [
+              270.0,
+              34.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Address": "AMIwrist:/*/roll",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": -3.1415998935699463
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 3.1415998935699463
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 22,
+            "Metadata": {
+              "ScriptingName": "roll values",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              400.0
+            ],
+            "Size": [
+              260.0,
+              14.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/roll"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 23,
+            "Metadata": {
+              "ScriptingName": "button label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              450.0
+            ],
+            "Size": [
+              54.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">button</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 24,
+            "Metadata": {
+              "ScriptingName": "button",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              0.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/button"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 25,
+            "Metadata": {
+              "ScriptingName": "count label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              96.0,
+              450.0
+            ],
+            "Size": [
+              47.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">count</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 26,
+            "Metadata": {
+              "ScriptingName": "count",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              96.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/count"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 27,
+            "Metadata": {
+              "ScriptingName": "tap label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              192.0,
+              450.0
+            ],
+            "Size": [
+              31.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">tap</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 28,
+            "Metadata": {
+              "ScriptingName": "tap",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              192.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/tap"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 29,
+            "Metadata": {
+              "ScriptingName": "dtap label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              288.0,
+              450.0
+            ],
+            "Size": [
+              39.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">dtap</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 30,
+            "Metadata": {
+              "ScriptingName": "dtap",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              288.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/dtap"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 31,
+            "Metadata": {
+              "ScriptingName": "ttap label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              384.0,
+              450.0
+            ],
+            "Size": [
+              37.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">ttap</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 32,
+            "Metadata": {
+              "ScriptingName": "ttap",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              384.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/ttap"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 33,
+            "Metadata": {
+              "ScriptingName": "time (ms) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              480.0,
+              450.0
+            ],
+            "Size": [
+              69.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">time (ms)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "3f4a41f2-fa39-420f-ab0f-0af6b8409edb",
+            "ObjectName": "Display",
+            "id": 34,
+            "Metadata": {
+              "ScriptingName": "time",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              480.0,
+              478.0
+            ],
+            "Size": [
+              66.0,
+              74.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "Input",
+                "Exposed": "input",
+                "Description": "Values to display, including every event in a tick.",
+                "Address": "AMIwrist:/*/time"
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Log",
+                "Exposed": "log",
+                "Description": "Number of recent values to retain, newest first.",
+                "Value": {
+                  "Int": 5
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 1,
+                    "Max": 100
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Format",
+                "Exposed": "format",
+                "Description": "Ordinary text, indented Pretty text, or Hex bytes. Pretty puts each element of a list or map that holds lists, maps or vectors on its own line, indented by depth: a list of vec2f reads one point per line; long lists of numbers wrap eight per line. Hex shows raw string bytes, including UTF-8 bytes, NUL and high-bit bytes. Numbers must be exact integers from 0 to 255; booleans are 00 or 01. Flat numeric lists and vectors use one byte per element. Empty strings and lists show [empty]. Other values show [not byte data] followed by ordinary text; no wrapping, truncation or memory reinterpretation.",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Ordinary",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Pretty",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Hex",
+                    {
+                      "Int": 2
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "values",
+                "Exposed": "values",
+                "Description": "Recent values and their sequence number for the display.",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          },
+          {
+            "uuid": "7be51631-fb4b-4152-9ca7-86fdafa8a989",
+            "ObjectName": "Display",
+            "id": 35,
+            "Metadata": {
+              "ScriptingName": "Time between messages (ms) label",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              450.0
+            ],
+            "Size": [
+              193.0,
+              23.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9ae797ea-d94c-4792-acec-9ec1932bae5d",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {
+                  "String": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Ubuntu'; font-size:13px; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:700;\">Time between messages (ms)</span></p></body></html>"
+                },
+                "Init": {
+                  "String": "(Double-click to edit)"
+                },
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Auto-reflow",
+                "Exposed": "auto-reflow",
+                "Value": {
+                  "Bool": false
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              }
+            ],
+            "Outlets": []
+          },
+          {
+            "uuid": "846a5de5-47f9-46c5-a898-013cb20951d0",
+            "ObjectName": "Javascript",
+            "id": 36,
+            "Metadata": {
+              "ScriptingName": "Message clock",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              576.0
+            ],
+            "Size": [
+              157.0,
+              22.0
+            ],
+            "Loops": false,
+            "FoldMode": 0,
+            "Script": "import Score\nimport QtQuick\n\n// Milliseconds between two messages of the AMIwrist. The precision is one audio buffer.\nScript {\n  ValueInlet { id: accl; objectName: \"accl\" }\n  ValueOutlet { id: ms; objectName: \"ms\" }\n\n  property real last: 0\n\n  start: function() { last = 0; }\n\n  tick: function(token, state) {\n    if (accl.values.length === 0)\n      return;\n    const now = Date.now();\n    if (last > 0)\n      ms.value = now - last;\n    last = now;\n  }\n}\n",
+            "Inlets": [
+              {
+                "uuid": "769dd38a-bfb3-4dc6-b52a-b6abb7afe2a3",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "accl",
+                "Exposed": "accl",
+                "Address": "AMIwrist:/*/accl"
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "cff96158-cc72-46d7-99dc-b6038171375b",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": false,
+                "Custom": "ms",
+                "Exposed": "ms"
+              }
+            ]
+          },
+          {
+            "uuid": "9906e563-ddeb-4ecd-908c-952baee2a0a5",
+            "ObjectName": "SignalDisplay",
+            "id": 37,
+            "Metadata": {
+              "ScriptingName": "Time between messages (ms)",
+              "Comment": "",
+              "Color": "Transparent1",
+              "Label": "",
+              "Touched": true
+            },
+            "Duration": 11289600000,
+            "Height": 300.0,
+            "StartOffset": 0,
+            "LoopDuration": 11289600000,
+            "Pos": [
+              580.0,
+              478.0
+            ],
+            "Size": [
+              270.0,
+              60.0
+            ],
+            "Loops": true,
+            "FoldMode": 0,
+            "Inlets": [
+              {
+                "uuid": "9a13fb32-269a-47bf-99a9-930188c1f19c",
+                "ObjectName": "Inlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "in",
+                "Exposed": "in",
+                "Value": {},
+                "Init": {},
+                "Domain": {}
+              },
+              {
+                "uuid": "fb27e4cb-ea7f-41e2-ad92-2354498c1b6b",
+                "ObjectName": "Inlet",
+                "id": 1,
+                "Hidden": true,
+                "Custom": "Fixed range",
+                "Exposed": "fixed range",
+                "Value": {
+                  "Bool": true
+                },
+                "Init": {
+                  "Bool": false
+                },
+                "Domain": {
+                  "Bool": null
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 2,
+                "Hidden": true,
+                "Custom": "Min",
+                "Exposed": "min",
+                "Value": {
+                  "Float": 0.0
+                },
+                "Init": {
+                  "Float": 0.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 3,
+                "Hidden": true,
+                "Custom": "Max",
+                "Exposed": "max",
+                "Value": {
+                  "Float": 500.0
+                },
+                "Init": {
+                  "Float": 1.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": -1000000.0,
+                    "Max": 1000000.0
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 4,
+                "Hidden": true,
+                "Custom": "Mode",
+                "Exposed": "mode",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Timeline",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Trail",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "XY",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Bars",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Array",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Waterfall",
+                    {
+                      "Int": 5
+                    }
+                  ],
+                  [
+                    "Histogram",
+                    {
+                      "Int": 6
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              },
+              {
+                "uuid": "10d62b0d-5bc9-4ac9-9540-9e8ac0c24947",
+                "ObjectName": "Inlet",
+                "id": 5,
+                "Hidden": true,
+                "Custom": "History",
+                "Exposed": "history",
+                "Description": "Seconds shown by the trail, XY and histogram, and over which their range is fitted",
+                "Value": {
+                  "Float": 10.0
+                },
+                "Init": {
+                  "Float": 10.0
+                },
+                "Domain": {
+                  "Float": {
+                    "Min": 0.10000000149011612,
+                    "Max": 600.0
+                  }
+                }
+              },
+              {
+                "uuid": "238399a0-7e81-47e3-896f-08e8856e2973",
+                "ObjectName": "Inlet",
+                "id": 6,
+                "Hidden": true,
+                "Custom": "Columns",
+                "Exposed": "columns",
+                "Description": "Cells per row of the array grid; 0 picks one (32 for a DMX universe)",
+                "Value": {
+                  "Int": 0
+                },
+                "Init": {
+                  "Int": 0
+                },
+                "Domain": {
+                  "Int": {
+                    "Min": 0,
+                    "Max": 512
+                  }
+                }
+              },
+              {
+                "uuid": "485680cc-b8b9-4a01-acc7-3e8334bdc016",
+                "ObjectName": "Inlet",
+                "id": 7,
+                "Hidden": true,
+                "Custom": "Palette",
+                "Exposed": "palette",
+                "Description": "Colours of the array grid and the waterfall, from the lowest value to the highest",
+                "Value": {
+                  "Int": 1
+                },
+                "Init": {
+                  "Int": 1
+                },
+                "Domain": {
+                  "Int": {
+                    "Values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                },
+                "Values": [
+                  [
+                    "Inferno",
+                    {
+                      "Int": 0
+                    }
+                  ],
+                  [
+                    "Viridis",
+                    {
+                      "Int": 1
+                    }
+                  ],
+                  [
+                    "Grey",
+                    {
+                      "Int": 2
+                    }
+                  ],
+                  [
+                    "Magma",
+                    {
+                      "Int": 3
+                    }
+                  ],
+                  [
+                    "Turbo",
+                    {
+                      "Int": 4
+                    }
+                  ],
+                  [
+                    "Blue to red",
+                    {
+                      "Int": 5
+                    }
+                  ]
+                ],
+                "FolderPort": "",
+                "FileExtensions": ""
+              }
+            ],
+            "Outlets": [
+              {
+                "uuid": "3620ea94-5991-41cf-89b3-11f842cc39d0",
+                "ObjectName": "Outlet",
+                "id": 0,
+                "Hidden": true,
+                "Custom": "out",
+                "Exposed": "out",
+                "Value": {},
+                "Domain": {}
+              }
+            ]
+          }
+        ],
+        "SmallViewRack": [
+          {
+            "Processes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "Process": null,
+            "Height": 200.0,
+            "Nodal": true
+          }
+        ],
+        "FullViewRack": [
+          {
+            "Process": 0,
+            "Nodal": true
+          }
+        ],
+        "DefaultDuration": 11289600000,
+        "MinDuration": 11289600000,
+        "MaxDuration": 11854080000,
+        "GuiDuration": 12418560000,
+        "Speed": 1.0,
+        "Rigidity": false,
+        "MinNull": false,
+        "MaxInf": true,
+        "Signatures": [
+          [
+            0,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        "StartState": 0,
+        "EndState": 1,
+        "StartDate": 0,
+        "HeightPercentage": 0.0,
+        "NodalSlotHeight": 100.0,
+        "QuantizationRate": -1.0,
+        "Zoom": 16128000.0,
+        "Center": 0,
+        "NodalCenter": [
+          408.0,
+          230.0
+        ],
+        "NodalScale": 0.93,
+        "ViewMode": 1,
+        "SmallViewShown": true,
+        "HasSignature": true
+      },
+      "StartTimeNode": {
+        "ObjectName": "Scenario::TimeSyncModel",
+        "id": 0,
+        "Metadata": {
+          "ScriptingName": "Sync.start",
+          "Comment": "",
+          "Color": "Gray",
+          "Label": "",
+          "Touched": true
+        },
+        "Date": 0,
+        "Events": [
+          0
+        ],
+        "MusicalSync": -1.0,
+        "AutoTrigger": false,
+        "Start": true,
+        "Active": false,
+        "Expression": " { true == false } "
+      },
+      "EndTimeNode": {
+        "ObjectName": "Scenario::TimeSyncModel",
+        "id": 1,
+        "Metadata": {
+          "ScriptingName": "Sync.end",
+          "Comment": "",
+          "Color": "Gray",
+          "Label": "",
+          "Touched": true
+        },
+        "Date": 11289600000,
+        "Events": [
+          1
+        ],
+        "MusicalSync": -1.0,
+        "AutoTrigger": false,
+        "Start": false,
+        "Active": true,
+        "Expression": " { true == false } "
+      },
+      "StartEvent": {
+        "ObjectName": "Scenario::EventModel",
+        "id": 0,
+        "Metadata": {
+          "ScriptingName": "Event.start",
+          "Comment": "",
+          "Color": "Emphasis4",
+          "Label": "",
+          "Touched": true
+        },
+        "TimeNode": 0,
+        "States": [
+          0
+        ],
+        "Condition": "",
+        "Date": 0,
+        "Offset": 0
+      },
+      "EndEvent": {
+        "ObjectName": "Scenario::EventModel",
+        "id": 1,
+        "Metadata": {
+          "ScriptingName": "Event.end",
+          "Comment": "",
+          "Color": "Emphasis4",
+          "Label": "",
+          "Touched": true
+        },
+        "TimeNode": 1,
+        "States": [
+          1
+        ],
+        "Condition": "",
+        "Date": 11289600000,
+        "Offset": 0
+      },
+      "StartState": {
+        "ObjectName": "Scenario::StateModel",
+        "id": 0,
+        "Metadata": {
+          "ScriptingName": "State.start",
+          "Comment": "",
+          "Color": "Base1",
+          "Label": "",
+          "Touched": true
+        },
+        "Event": 0,
+        "PreviousConstraint": null,
+        "NextConstraint": 0,
+        "HeightPercentage": 0.0,
+        "Messages": {
+          "Name": "",
+          "Accessors": [],
+          "Unit": "none",
+          "Previous": [],
+          "Following": [],
+          "User": null,
+          "Priorities": [
+            1,
+            2,
+            0
+          ]
+        },
+        "StateProcesses": []
+      },
+      "EndState": {
+        "ObjectName": "Scenario::StateModel",
+        "id": 1,
+        "Metadata": {
+          "ScriptingName": "State.end",
+          "Comment": "",
+          "Color": "Base1",
+          "Label": "",
+          "Touched": true
+        },
+        "Event": 1,
+        "PreviousConstraint": 0,
+        "NextConstraint": null,
+        "HeightPercentage": 0.0,
+        "Messages": {
+          "Name": "",
+          "Accessors": [],
+          "Unit": "none",
+          "Previous": [],
+          "Following": [],
+          "User": null,
+          "Priorities": [
+            1,
+            2,
+            0
+          ]
+        },
+        "StateProcesses": []
+      }
+    },
+    "Speed": 1.0,
+    "Cables": [
+      {
+        "ObjectName": "Process::Cable",
+        "id": 1,
+        "Type": 0,
+        "Source": [
+          {
+            "ObjectName": "Scenario::ScenarioDocumentModel",
+            "ObjectId": 1
+          },
+          {
+            "ObjectName": "Scenario::BaseScenario",
+            "ObjectId": 0
+          },
+          {
+            "ObjectName": "Scenario::IntervalModel",
+            "ObjectId": 0
+          },
+          {
+            "ObjectName": "Javascript",
+            "ObjectId": 36
+          },
+          {
+            "ObjectName": "Outlet",
+            "ObjectId": 0
+          }
+        ],
+        "Sink": [
+          {
+            "ObjectName": "Scenario::ScenarioDocumentModel",
+            "ObjectId": 1
+          },
+          {
+            "ObjectName": "Scenario::BaseScenario",
+            "ObjectId": 0
+          },
+          {
+            "ObjectName": "Scenario::IntervalModel",
+            "ObjectId": 0
+          },
+          {
+            "ObjectName": "SignalDisplay",
+            "ObjectId": 37
+          },
+          {
+            "ObjectName": "Inlet",
+            "ObjectId": 0
+          }
+        ]
+      }
+    ],
+    "BusIntervals": []
+  },
+  "Plugins": [
+    {
+      "uuid": "1f923578-08c3-49be-9ba9-69c144ee2e32",
+      "Refresh": false,
+      "Reconnect": false,
+      "MidiRatio": 1.0
+    },
+    {
+      "uuid": "6e610e1f-9de2-4c36-90dd-0ef570002a21",
+      "RootNode": {},
+      "Children": [
+        {
+          "Device": {
+            "Name": "AMIwrist",
+            "Protocol": "9a42de4b-f6eb-4bca-9564-01b975f601b9",
+            "Config": {
+              "Mode": 1,
+              "Version": 0,
+              "Framing": 1,
+              "Bundle": 0,
+              "Transport": {
+                "UDP": {
+                  "Local": {
+                    "Bind": "0.0.0.0",
+                    "Port": 8000
+                  },
+                  "Remote": {
+                    "Host": "127.0.0.1",
+                    "Port": 9000,
+                    "Broadcast": false
+                  }
+                }
+              }
+            }
+          },
+          "Children": [
+            {
+              "Address": {
+                "ClipMode": "Free",
+                "RepetitionFilter": false,
+                "Value": {},
+                "Domain": {},
+                "Name": "AMIWrist_002"
+              },
+              "Children": [
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Vec3f": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "X, Y, and Z acceleration in g"
+                    },
+                    "Name": "accl"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Vec3f": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Rotation speed about X, Y, and Z in degrees per second"
+                    },
+                    "Name": "gyro"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Vec3f": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Yaw, tilt, and roll in radians"
+                    },
+                    "Name": "ypr"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Float": 0.0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Angle in radians, 0 when the X axis is horizontal"
+                    },
+                    "Name": "tilt"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Float": 0.0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Angle in radians, 0 when the Y axis points up"
+                    },
+                    "Name": "roll"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Vec3f": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Strength of the jab on X, Y, and Z in g"
+                    },
+                    "Name": "jab"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Vec3f": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Shake energy on X, Y, and Z"
+                    },
+                    "Name": "shake"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "1 when button A is pressed"
+                    },
+                    "Name": "button"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Presses so far in the current series"
+                    },
+                    "Name": "count"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "1 after a single press"
+                    },
+                    "Name": "tap"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "1 after a double press"
+                    },
+                    "Name": "dtap"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "1 after a triple press"
+                    },
+                    "Name": "ttap"
+                  }
+                },
+                {
+                  "Address": {
+                    "ioType": "<-",
+                    "ClipMode": "Free",
+                    "RepetitionFilter": false,
+                    "Value": {
+                      "Int": 0
+                    },
+                    "Domain": {},
+                    "Extended": {
+                      "description": "Duration of the last press in milliseconds"
+                    },
+                    "Name": "time"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "05e72689-e02c-4c9d-a0bf-fe84c32d3d96",
+      "Data": ""
+    }
+  ],
+  "Version": 5,
+  "Commit": "70846429b8890fbe1befe9998a6876b6cb1b2634",
+  "Tag": "3.9.0"
+}
