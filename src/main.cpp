@@ -17,13 +17,19 @@
 #include <M5Unified.h>
 #include <puara/gestures.h>
 #include <puara/utils.h>
-#include <imu_orientation.h> // IMU_Sensor_Fusion
 
 Puara puara;
 puara_gestures::Jab3D jab;
 puara_gestures::Shake3D shake;
 puara_gestures::Tilt_Roll tilt_roll;
-IMU_Orientation imu_orientation;
+
+// Orientation for /ypr. The filter follows fast turns with the gyroscope and
+// corrects its tilt and roll with the accelerometer.
+puara_gestures::MahonyQuaternionFilter orientation;
+puara_gestures::Tilt_Roll orientation_tilt_roll;
+// Rate that the gyroscope reads at rest, averaged over 25 samples (2 seconds).
+puara_gestures::utils::GyroCalibration gyro_calibration(25, 1.0);
+
 int m5button = 0;
 puara_gestures::Button button(&m5button);
 
@@ -232,12 +238,21 @@ void loop() {
 
         // Time since the previous sample, in seconds (0 for the first one)
         static uint32_t lastSampleMicros = data.usec;
-        const float period = (data.usec - lastSampleMicros) * 1.0e-6f;
+        const double period = (data.usec - lastSampleMicros) * 1.0e-6;
         lastSampleMicros = data.usec;
 
-        imu_orientation.setAccelerometerValues(data.accel.x, data.accel.y, data.accel.z);
-        imu_orientation.setGyroscopeDegreeValues(data.gyro.x, data.gyro.y, data.gyro.z, period);
-        imu_orientation.update();
+        const puara_gestures::Coord3D accel{data.accel.x, data.accel.y, data.accel.z};
+        const puara_gestures::Coord3D gyro{data.gyro.x, data.gyro.y, data.gyro.z};
+        // Nothing else corrects the yaw, so it would drift with the rate that the
+        // gyroscope reads at rest. The first 2 seconds at rest measure this rate,
+        // then the filter starts again and the yaw returns to 0.
+        if (!gyro_calibration.calibrated && gyro_calibration.update(gyro)) {
+            orientation.reset();
+        }
+        orientation.startOrUpdate({accel, gyro_calibration.apply(gyro), {}}, period, true);
+        orientation_tilt_roll.update(orientation.up());
+        double x_angle, y_angle, yaw;
+        orientation.getEulerRadians(x_angle, y_angle, yaw);
 
         oscBundle.add(OSCnamespace.accl.c_str())
             .add(data.accel.x)
@@ -264,10 +279,12 @@ void loop() {
                          .add(shake.z.current_value());
         }
         
+        // The yaw grows clockwise. The two other angles are those of /tilt and
+        // /roll, with less influence from the acceleration of the hand.
         oscBundle.add(OSCnamespace.ypr.c_str())
-            .add(imu_orientation.euler.azimuth)
-            .add(imu_orientation.euler.tilt)
-            .add(imu_orientation.euler.roll);
+            .add(-yaw)
+            .add(orientation_tilt_roll.current_tilt_value())
+            .add(orientation_tilt_roll.current_roll_value());
 
         oscBundle.add(OSCnamespace.roll.c_str()).add(tilt_roll.current_roll_value());
         oscBundle.add(OSCnamespace.tilt.c_str()).add(tilt_roll.current_tilt_value());

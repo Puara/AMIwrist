@@ -15,6 +15,12 @@ The default network, OSC destinations, and thresholds are in `src/puara_defaults
 
 An AMIwrist with a firmware older than puara-module 2.0.0 kept these values in a file, which this version does not read. Write down your settings before the update and enter them again on the web page. To return to the default values, erase the flash (PlatformIO "Erase Flash") and upload the firmware again.
 
+## Orientation
+
+`/ypr` sends the yaw, tilt, and roll in radians. Leave the AMIwrist flat and at rest for 2 seconds after it starts. It measures the offset of its gyroscope during that time, then sets the yaw to 0. The yaw grows clockwise (seen from above). The M5StickC has no compass, so the yaw drifts slowly.
+
+At rest, the tilt and roll of `/ypr` are the values of `/tilt` and `/roll`, which come from the accelerometer alone. During a movement, those of `/ypr` stay closer to the real angles.
+
 ## OSC namespaces
 
 - continuous:
@@ -26,7 +32,7 @@ An AMIwrist with a firmware older than puara-module 2.0.0 kept these values in a
   - /AMIwrist_XXX/battery [int] (percentage)
   - /AMIwrist_XXX/vbattery [float] (in Volts)
 - Instrument:
-  - /AMIwrist_XXX/instrument/ypr [float] [float] [float] (in degrees)
+  - /AMIwrist_XXX/ypr [float] [float] [float] (yaw, tilt, and roll in radians)
   - /AMIwrist_XXX/instrument/jabxyz [float] [float] [float]
   - /AMIwrist_XXX/instrument/shakexyz [float] [float] [float]
 
